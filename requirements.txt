@@ -1,13 +1,8 @@
+# Motor (src/sentinel.py) usa só a biblioteca padrão.
 # API
-fastapi
-uvicorn[standard]
-
-# Banco de dados (PostgreSQL / Supabase)
-psycopg[binary]
-
-# Leitura do arquivo .env
-python-dotenv
-
-# Testes (TestClient do FastAPI depende do httpx)
-pytest
-httpx
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# Testes (TestClient do FastAPI depende do httpx) e lint
+pytest>=8.0
+httpx>=0.27
+ruff>=0.5

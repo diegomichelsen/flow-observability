@@ -1,0 +1,375 @@
+{
+  "seed": 42,
+  "workflows": {
+    "case-class": {
+      "nome": "[IA] Classificação de Cases",
+      "etapas": [
+        [
+          "llm",
+          "classificar"
+        ],
+        [
+          "pg",
+          "persistir_classificacao"
+        ]
+      ]
+    },
+    "sync-alpha": {
+      "nome": "[ALPHA] Sync Download Base",
+      "etapas": [
+        [
+          "intercom",
+          "buscar_conversas"
+        ],
+        [
+          "pg",
+          "upsert_conversas"
+        ]
+      ]
+    },
+    "jira-sync": {
+      "nome": "[Jira] Sync Delta",
+      "etapas": [
+        [
+          "jira",
+          "buscar_issues"
+        ],
+        [
+          "pg",
+          "upsert_issues"
+        ]
+      ]
+    },
+    "lake-export": {
+      "nome": "[Dados] Export Data Lake",
+      "etapas": [
+        [
+          "pg",
+          "snapshot"
+        ],
+        [
+          "s3",
+          "upload_parquet"
+        ]
+      ]
+    }
+  },
+  "conectores": {
+    "intercom": {
+      "nome": "Intercom API",
+      "latencia_ms": 420,
+      "critico": false
+    },
+    "jira": {
+      "nome": "Jira Cloud",
+      "latencia_ms": 380,
+      "critico": false
+    },
+    "llm": {
+      "nome": "LLM Gateway",
+      "latencia_ms": 2600,
+      "critico": false
+    },
+    "pg": {
+      "nome": "PostgreSQL (warehouse)",
+      "latencia_ms": 45,
+      "critico": true
+    },
+    "s3": {
+      "nome": "Object Storage",
+      "latencia_ms": 120,
+      "critico": false
+    }
+  },
+  "cenarios": [
+    {
+      "id": "operacao_completa",
+      "titulo": "Operação completa",
+      "descricao": "Um turno real: rate limit no Intercom, queda curta do warehouse, token do Jira expirado, IA com casos ambíguos, reentregas duplicadas e o export do data lake parando de rodar.",
+      "duracao_min": 45,
+      "taxas_por_min": {
+        "case-class": 2.6,
+        "sync-alpha": 1.1,
+        "jira-sync": 0.5
+      },
+      "heartbeat": {
+        "lake-export": {
+          "intervalo_min": 5,
+          "silencia_em_min": 26
+        }
+      },
+      "dup_rate": 0.08,
+      "invalido_rate": 0.015,
+      "ambiguo_rate": 0.12,
+      "alucinacao_rate": 0.035,
+      "ia_confianca_desvio": 0.0,
+      "falhas": {
+        "intercom": {
+          "base": {
+            "timeout": 0.02
+          },
+          "janelas": [
+            {
+              "de": 6,
+              "ate": 14,
+              "erro": "429",
+              "prob": 0.65,
+              "retry_after_ms": 4000
+            }
+          ]
+        },
+        "pg": {
+          "base": {
+            "timeout_pos_escrita": 0.02
+          },
+          "janelas": [
+            {
+              "de": 30,
+              "ate": 33.5,
+              "erro": "503",
+              "prob": 1.0
+            }
+          ]
+        },
+        "jira": {
+          "base": {},
+          "janelas": [
+            {
+              "de": 18,
+              "ate": 45,
+              "erro": "401",
+              "prob": 1.0
+            }
+          ]
+        },
+        "llm": {
+          "base": {
+            "timeout": 0.02,
+            "json_invalido": 0.03
+          },
+          "janelas": []
+        },
+        "s3": {
+          "base": {
+            "timeout": 0.01
+          },
+          "janelas": []
+        }
+      }
+    },
+    {
+      "id": "tempestade_429",
+      "titulo": "Tempestade de 429",
+      "descricao": "O Intercom limita as requisições por 15 minutos. Retry com backoff exponencial, jitter e respeito ao Retry-After recuperam quase tudo sem derrubar o fornecedor.",
+      "duracao_min": 30,
+      "taxas_por_min": {
+        "case-class": 1.0,
+        "sync-alpha": 4.0,
+        "jira-sync": 0.3
+      },
+      "heartbeat": {
+        "lake-export": {
+          "intervalo_min": 5,
+          "silencia_em_min": null
+        }
+      },
+      "dup_rate": 0.03,
+      "invalido_rate": 0.0,
+      "ambiguo_rate": 0.08,
+      "alucinacao_rate": 0.0,
+      "ia_confianca_desvio": 0.0,
+      "falhas": {
+        "intercom": {
+          "base": {},
+          "janelas": [
+            {
+              "de": 5,
+              "ate": 20,
+              "erro": "429",
+              "prob": 0.75,
+              "retry_after_ms": 6000
+            }
+          ]
+        },
+        "pg": {
+          "base": {},
+          "janelas": []
+        },
+        "jira": {
+          "base": {},
+          "janelas": []
+        },
+        "llm": {
+          "base": {
+            "timeout": 0.01
+          },
+          "janelas": []
+        },
+        "s3": {
+          "base": {},
+          "janelas": []
+        }
+      }
+    },
+    {
+      "id": "queda_warehouse",
+      "titulo": "Queda do warehouse",
+      "descricao": "O PostgreSQL fica fora do ar por 6 minutos. O circuit breaker abre, as chamadas falham rápido, o half-open testa a volta e a DLQ é reprocessada com segurança no final.",
+      "duracao_min": 30,
+      "taxas_por_min": {
+        "case-class": 2.0,
+        "sync-alpha": 1.5,
+        "jira-sync": 0.6
+      },
+      "heartbeat": {
+        "lake-export": {
+          "intervalo_min": 5,
+          "silencia_em_min": null
+        }
+      },
+      "dup_rate": 0.04,
+      "invalido_rate": 0.0,
+      "ambiguo_rate": 0.08,
+      "alucinacao_rate": 0.0,
+      "ia_confianca_desvio": 0.0,
+      "falhas": {
+        "intercom": {
+          "base": {},
+          "janelas": []
+        },
+        "pg": {
+          "base": {},
+          "janelas": [
+            {
+              "de": 10,
+              "ate": 16,
+              "erro": "503",
+              "prob": 1.0
+            }
+          ]
+        },
+        "jira": {
+          "base": {},
+          "janelas": []
+        },
+        "llm": {
+          "base": {},
+          "janelas": []
+        },
+        "s3": {
+          "base": {},
+          "janelas": []
+        }
+      }
+    },
+    {
+      "id": "ia_baixa_confianca",
+      "titulo": "IA com baixa confiança",
+      "descricao": "O modelo degrada: confiança cai, aparecem alucinações e JSON inválido. O gate de confiança segura tudo que é duvidoso na fila de revisão humana em vez de publicar errado.",
+      "duracao_min": 30,
+      "taxas_por_min": {
+        "case-class": 4.0,
+        "sync-alpha": 0.5,
+        "jira-sync": 0.2
+      },
+      "heartbeat": {
+        "lake-export": {
+          "intervalo_min": 5,
+          "silencia_em_min": null
+        }
+      },
+      "dup_rate": 0.03,
+      "invalido_rate": 0.0,
+      "ambiguo_rate": 0.25,
+      "alucinacao_rate": 0.1,
+      "ia_confianca_desvio": -0.07,
+      "falhas": {
+        "intercom": {
+          "base": {},
+          "janelas": []
+        },
+        "pg": {
+          "base": {},
+          "janelas": []
+        },
+        "jira": {
+          "base": {},
+          "janelas": []
+        },
+        "s3": {
+          "base": {},
+          "janelas": []
+        },
+        "llm": {
+          "base": {
+            "json_invalido": 0.06,
+            "timeout": 0.03
+          },
+          "janelas": [
+            {
+              "de": 8,
+              "ate": 18,
+              "erro": "timeout",
+              "prob": 0.25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "duplicatas_replay",
+      "titulo": "Duplicatas e replay",
+      "descricao": "Webhooks reentregues, timeouts depois do commit e replay manual da DLQ. A chave de idempotência garante zero efeito duplicado mesmo com 30% de reenvio.",
+      "duracao_min": 30,
+      "taxas_por_min": {
+        "case-class": 1.5,
+        "sync-alpha": 2.0,
+        "jira-sync": 0.5
+      },
+      "heartbeat": {
+        "lake-export": {
+          "intervalo_min": 5,
+          "silencia_em_min": null
+        }
+      },
+      "dup_rate": 0.3,
+      "invalido_rate": 0.02,
+      "ambiguo_rate": 0.08,
+      "alucinacao_rate": 0.0,
+      "ia_confianca_desvio": 0.0,
+      "falhas": {
+        "intercom": {
+          "base": {
+            "timeout": 0.03
+          },
+          "janelas": []
+        },
+        "pg": {
+          "base": {
+            "timeout_pos_escrita": 0.12
+          },
+          "janelas": [
+            {
+              "de": 12,
+              "ate": 14,
+              "erro": "503",
+              "prob": 1.0
+            }
+          ]
+        },
+        "jira": {
+          "base": {},
+          "janelas": []
+        },
+        "llm": {
+          "base": {},
+          "janelas": []
+        },
+        "s3": {
+          "base": {},
+          "janelas": []
+        }
+      }
+    }
+  ]
+}
