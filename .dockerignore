@@ -18,7 +18,8 @@
 
 # Partes do projeto que a API não usa em execução
 tests/
-docs/
+docs/*
+!docs/resultado.json
 data/
 scripts/
 workflows/

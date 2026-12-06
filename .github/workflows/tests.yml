@@ -1,28 +1,36 @@
-# Roda os testes automaticamente a cada push e pull request.
-# Equivale a um workflow do n8n com gatilho "quando o código mudar".
-name: Testes
+# CI: lint + testes em todo push e pull request. Bloqueia merge com teste quebrado.
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
 
-      - name: Instalar Python
+      - name: Instalar Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
 
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
-      - name: Rodar testes
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Testes
         run: pytest -v

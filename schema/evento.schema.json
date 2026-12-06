@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/diegomichelsen/flow-observability/schema/evento.schema.json",
+  "title": "Linha de log estruturado do SENTINEL",
+  "description": "Formato de cada linha de output/logs_<cenario>.jsonl. Campos sensíveis (texto, cliente, cartão, token) nunca são gravados.",
+  "type": "object",
+  "required": ["ts", "t", "nivel", "evento", "cenario", "msg"],
+  "properties": {
+    "ts": {"type": "string", "format": "date-time"},
+    "t": {"type": "integer", "description": "ms desde o início da janela simulada"},
+    "nivel": {"enum": ["INFO", "WARN", "ERROR", "CRITICAL"]},
+    "evento": {"enum": ["recebido", "concluido", "duplicata_ignorada", "duplicata_em_voo", "reprocessamento", "replay", "retry", "dlq",
+                        "efeito_deduplicado", "ia_auto", "ia_revisao", "revisao_humana", "circuito_aberto", "circuito_meio_aberto",
+                        "circuito_fechado", "alerta_disparado", "alerta_agrupado", "alerta_correlacionado", "alerta_resolvido",
+                        "escalonamento", "replay_dlq"]},
+    "cenario": {"type": "string"},
+    "msg": {"type": "string"},
+    "workflow": {"type": "string"},
+    "job": {"type": "string", "pattern": "^msg_\\d{4}$"},
+    "chave": {"type": "string", "pattern": "^idk_[0-9a-f]{16}$"},
+    "conector": {"type": "string"},
+    "tentativa": {"type": "integer", "minimum": 1},
+    "backoff_ms": {"type": "integer", "minimum": 0},
+    "duracao_ms": {"type": "integer", "minimum": 0},
+    "erro": {"type": "string"},
+    "alerta": {"type": "string", "pattern": "^ALR-\\d{3}$"},
+    "sev": {"enum": [1, 2, 3]},
+    "fingerprint": {"type": "string"},
+    "confianca": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,60 @@
+# Execução agendada do SENTINEL: testa, roda os 5 cenários e republica o painel (GitHub Pages /docs).
+name: SENTINEL
+
+on:
+  schedule:
+    - cron: "0 11 * * 1-5"   # 08:00 em Brasília (UTC-3), dias úteis
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentinel
+  cancel-in-progress: false
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    env:
+      SENTINEL_AMBIENTE: github-actions
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testes (gate)
+        run: pytest -q
+
+      - name: Gerar carga fictícia
+        run: python -m src.gerar_dados
+
+      - name: Executar o SENTINEL
+        run: python -m src.sentinel
+
+      - name: Publicar logs e relatório como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-${{ github.run_number }}
+          path: |
+            output/
+            docs/resultado.json
+          retention-days: 14
+
+      - name: Commitar o resultado (só se mudou)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/resultado.json docs/index.html data/
+          git diff --cached --quiet || git commit -m "chore: resultado do SENTINEL"
+          git push
