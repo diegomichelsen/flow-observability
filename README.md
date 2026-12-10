@@ -1,7 +1,7 @@
 # 🛰️ SENTINEL · Observabilidade e confiabilidade de automações
 
-[![CI](https://github.com/diegomichelsen/flow-observability/actions/workflows/tests.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/tests.yml)
 [![SENTINEL](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml)
+[![Testes](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-41%20passando-22D3A8)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-7B6EF6)
@@ -186,7 +186,7 @@ As telas originais (Command Center, Execuções, Logs, Erros, Retries & DLQ, Inc
 ├── docs/                     # GitHub Pages: index.html · resultado.json · demo.gif · architecture.md
 ├── schema/                   # JSON Schema do log estruturado
 ├── output/                   # gerado em runtime (no .gitignore): logs_<cenario>.jsonl, execucao.log
-├── .github/workflows/        # tests.yml (CI) · sentinel.yml (agendado)
+├── .github/workflows/        # testes.yml (CI) · sentinel.yml (agendado)
 ├── Dockerfile · docker-compose.yml
 ├── requirements.txt · pyproject.toml (ruff)
 └── LICENSE                   # MIT
