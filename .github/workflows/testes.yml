@@ -1,5 +1,5 @@
 # CI: lint + testes em todo push e pull request. Bloqueia merge com teste quebrado.
-name: CI
+name: Testes
 
 on:
   push:
