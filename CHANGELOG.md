@@ -13,6 +13,10 @@ Mudanças relevantes deste projeto. O formato segue o [Keep a Changelog](https:/
 - Actions do GitHub atualizadas para as versões atuais (2027-01-02).
 - A API no Docker roda sem root e as portas só abrem na própria máquina (2027-01-02).
 
+### Segurança
+
+- Python mínimo passa a ser 3.11: o 3.10 saiu de suporte e impedia o Dependabot de atualizar as dependências (2027-01-02).
+
 ## [2.0.0] - 2027-01-02
 
 ### Adicionado
