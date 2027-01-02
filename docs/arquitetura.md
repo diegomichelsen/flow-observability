@@ -97,7 +97,7 @@ As telas originais (Command Center, Execuções, Logs, Erros, Retries & DLQ, Inc
 ## Qualidade e confiabilidade
 
 - **44 testes** (pytest): backoff, teto e Retry-After; abertura, sonda e reabertura do circuito; ciclo de vida da chave de idempotência e ledger; gate de IA (limiar, alucinação, entidade, JSON, sensibilidade); roteamento, agrupamento e escalonamento; API; e testes ponta a ponta nos 5 cenários (zero efeito duplicado, toda mensagem com destino, circuito abre e fecha, token expirado sem retry, heartbeat, gate barrando erros).
-- **CI** em todo push e PR (Python 3.10 e 3.12, `ruff` + `pytest`); a execução agendada só roda o motor se os testes passarem.
+- **CI** em todo push e PR (Python 3.11 e 3.12, `ruff` + `pytest`); a execução agendada só roda o motor se os testes passarem.
 - **Validação de entrada**: campos obrigatórios por workflow; payload fora do contrato vai para a DLQ com motivo.
 - **Reprodutibilidade**: seed fixa na carga e RNG derivado de `job + tentativa + conector`; mesma entrada, mesmo resultado.
 - **Sem credenciais no código**: tudo por variável de ambiente; sem segredo, os canais ficam em modo simulado e o job não quebra.

@@ -4,7 +4,7 @@
 
 [![SENTINEL](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml)
 [![Testes](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-44%20passando-22D3A8)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-7B6EF6)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)

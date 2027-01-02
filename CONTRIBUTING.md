@@ -4,7 +4,7 @@ Sugestões e correções são bem-vindas. Para mudanças grandes, abra antes uma
 
 ## Preparar o ambiente
 
-Requer Python 3.10 ou mais recente.
+Requer Python 3.11 ou mais recente.
 
 ```bash
 git clone https://github.com/diegomichelsen/flow-observability.git
@@ -44,8 +44,8 @@ Não edite à mão; altere o gerador e rode de novo:
 As dependências diretas ficam nos arquivos `.in`; os `.txt` guardam as versões exatas. Com o [uv](https://docs.astral.sh/uv/) instalado:
 
 ```bash
-uv pip compile --universal --python-version 3.10 --upgrade requirements.in -o requirements.txt
-uv pip compile --universal --python-version 3.10 --upgrade requirements-dev.in -o requirements-dev.txt
+uv pip compile --universal --python-version 3.11 --upgrade requirements.in -o requirements.txt
+uv pip compile --universal --python-version 3.11 --upgrade requirements-dev.in -o requirements-dev.txt
 ```
 
 ## Publicar uma versão

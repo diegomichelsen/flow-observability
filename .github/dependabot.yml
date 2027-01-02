@@ -4,6 +4,7 @@ version: 2
 updates:
   - package-ecosystem: uv          # requirements*.in → requirements*.txt (uv pip compile)
     directory: /
+    versioning-strategy: increase-if-necessary   # só mexe no .in quando a faixa atual não aceita a versão nova
     schedule:
       interval: monthly
     cooldown:
