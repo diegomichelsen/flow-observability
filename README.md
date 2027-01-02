@@ -5,7 +5,7 @@
 [![SENTINEL](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml)
 [![Testes](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-41%20passando-22D3A8)
+![Testes](https://img.shields.io/badge/testes-44%20passando-22D3A8)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-7B6EF6)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
@@ -39,7 +39,7 @@ Cinco cenários de falha simulados, com 869 mensagens:
 | Efeitos duplicados | **0** |
 | Precisão do que a IA publicou sozinha | **100%** no cenário principal |
 | Notificações evitadas | **81,7%** no cenário principal |
-| Testes automatizados | **41** |
+| Testes automatizados | **44** |
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 

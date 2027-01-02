@@ -12,7 +12,7 @@ pip install -r requirements-dev.txt
 
 python -m src.gerar_dados        # carga fictícia em data/
 python -m src.sentinel           # roda os 5 cenários e atualiza docs/
-pytest                           # 41 testes
+pytest                           # 44 testes
 
 # abra docs/index.html com duplo clique (o JSON vai embutido) e clique em ▶ Executar automação
 ```
@@ -55,9 +55,9 @@ Modelo em [.env.example](../.env.example).
 
 ## Publicação
 
-1. **Settings → Pages**: Source `Deploy from a branch`, branch `main`, pasta `/docs`. (Se a pasta continuar `/ (root)`, o `index.html` da raiz redireciona para `docs/`.)
-2. **Settings → Actions → General → Workflow permissions**: *Read and write* (o job commita o `resultado.json`).
-3. **Actions → SENTINEL → Run workflow** para a primeira execução; depois roda sozinho às 08:00 (Brasília) nos dias úteis.
+1. **Settings → Pages**: Source **GitHub Actions**.
+2. **Actions → SENTINEL → Run workflow** (depois roda a cada merge na `main` e às 08:00 de Brasília, nos dias úteis).
+3. O resultado da rotina vai direto para o painel publicado. Os arquivos em `docs/` são o retrato usado offline e no Docker.
 4. Opcional: cadastre `SLACK_WEBHOOK_URL`, `PAGERDUTY_ROUTING_KEY` e `SMTP_HOST` em **Settings → Secrets → Actions**.
 
 ## Do demo à produção
