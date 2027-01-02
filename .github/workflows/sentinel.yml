@@ -1,13 +1,16 @@
-# Execução agendada do SENTINEL: testa, roda os 5 cenários e republica o painel (GitHub Pages /docs).
+# Execução agendada do SENTINEL: testa, roda os 5 cenários e republica o painel (GitHub Pages).
+# O resultado vai direto para o Pages: nada é gravado na main.
 name: SENTINEL
 
 on:
   schedule:
     - cron: "0 11 * * 1-5"   # 08:00 em Brasília (UTC-3), dias úteis
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sentinel
@@ -18,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SENTINEL_AMBIENTE: github-actions
-      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-      PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
-      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SLACK_WEBHOOK_URL: ${{ github.event_name != 'push' && secrets.SLACK_WEBHOOK_URL || '' }}
+      PAGERDUTY_ROUTING_KEY: ${{ github.event_name != 'push' && secrets.PAGERDUTY_ROUTING_KEY || '' }}
+      SMTP_HOST: ${{ github.event_name != 'push' && secrets.SMTP_HOST || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,10 +55,40 @@ jobs:
             docs/resultado.json
           retention-days: 14
 
-      - name: Commitar o resultado (só se mudou)
+      - name: Montar o site
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/resultado.json docs/index.html data/
-          git diff --cached --quiet || git commit -m "chore: resultado do SENTINEL"
-          git push
+          mkdir site
+          cp -r docs/. site/
+          cp -r docs site/docs   # mantém o endereço antigo /docs/
+
+      - name: Preparar o painel
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publicar:
+    needs: executar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v5
+
+  # O GitHub desliga agendamentos após 60 dias sem atividade no repositório; reativar o workflow evita isso.
+  manter-agendamento:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Manter o agendamento ativo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sentinel.yml/enable"

@@ -83,12 +83,12 @@ As telas originais (Command Center, Execuções, Logs, Erros, Retries & DLQ, Inc
 │   ├── alertas.py            # Notificador: rotas, dedupe, escalonamento, recuperação
 │   ├── observabilidade.py    # LogEstruturado · Metricas · SLOs · Execucao
 │   └── api/main.py           # FastAPI: /health /metrics /eventos /revisao
-├── tests/                    # 41 testes (unidade + ponta a ponta + API)
+├── tests/                    # 44 testes (unidade + ponta a ponta + API)
 ├── data/                     # cenarios.json + cenarios/<id>.jsonl (fictícios)
 ├── docs/                     # GitHub Pages: index.html · resultado.json · demo.gif · architecture.md
 ├── schema/                   # JSON Schema do log estruturado
 ├── output/                   # gerado em runtime (no .gitignore): logs_<cenario>.jsonl, execucao.log
-├── .github/workflows/        # testes.yml (CI) · sentinel.yml (agendado)
+├── .github/workflows/        # testes.yml (CI) · sentinel.yml (agendado) · release.yml (versão nova)
 ├── Dockerfile · docker-compose.yml
 ├── requirements.txt · pyproject.toml (ruff)
 └── LICENSE                   # MIT
@@ -96,7 +96,7 @@ As telas originais (Command Center, Execuções, Logs, Erros, Retries & DLQ, Inc
 
 ## Qualidade e confiabilidade
 
-- **41 testes** (pytest): backoff, teto e Retry-After; abertura, sonda e reabertura do circuito; ciclo de vida da chave de idempotência e ledger; gate de IA (limiar, alucinação, entidade, JSON, sensibilidade); roteamento, agrupamento e escalonamento; API; e testes ponta a ponta nos 5 cenários (zero efeito duplicado, toda mensagem com destino, circuito abre e fecha, token expirado sem retry, heartbeat, gate barrando erros).
+- **44 testes** (pytest): backoff, teto e Retry-After; abertura, sonda e reabertura do circuito; ciclo de vida da chave de idempotência e ledger; gate de IA (limiar, alucinação, entidade, JSON, sensibilidade); roteamento, agrupamento e escalonamento; API; e testes ponta a ponta nos 5 cenários (zero efeito duplicado, toda mensagem com destino, circuito abre e fecha, token expirado sem retry, heartbeat, gate barrando erros).
 - **CI** em todo push e PR (Python 3.10 e 3.12, `ruff` + `pytest`); a execução agendada só roda o motor se os testes passarem.
 - **Validação de entrada**: campos obrigatórios por workflow; payload fora do contrato vai para a DLQ com motivo.
 - **Reprodutibilidade**: seed fixa na carga e RNG derivado de `job + tentativa + conector`; mesma entrada, mesmo resultado.
