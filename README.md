@@ -1,23 +1,28 @@
-# Flow Observability
+# 🛰️ SENTINEL · Observabilidade e confiabilidade de automações
 
 **SENTINEL: motor de confiabilidade que detecta falhas, evita duplicidade e coloca um humano no circuito quando a IA não tem certeza.**
 
-[![CI](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml)
-[![Execução agendada](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licença-MIT-blue)](LICENSE)
+[![SENTINEL](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/sentinel.yml)
+[![Testes](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/flow-observability/actions/workflows/testes.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-41%20passando-22D3A8)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-7B6EF6)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Humano no circuito](https://img.shields.io/badge/Humano%20no%20circuito-5A4FCF)
 
-**[Demo ao vivo](https://diegomichelsen.github.io/flow-observability/)** · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
+👉 **[Demo ao vivo](https://diegomichelsen.github.io/flow-observability/)** · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
 
 ![Demonstração: Painel SENTINEL executando os cenários de falha](docs/demo.gif)
 
 > **EN** · Reliability engine for business automations: retries with backoff and jitter, circuit breakers, dead-letter queue, idempotency, AI confidence gating and deduplicated alerts. All demo data is fictional.
 
-## Problema
+## 🔎 Problema
 
 Automação que falha em silêncio custa mais do que automação que não existe. Retry mal feito derruba o fornecedor, webhook reentregue duplica cobrança e 40 alertas iguais escondem a causa raiz.
 
-## Solução
+## 💡 Solução
 
 - **Falhas tratadas:** retry com backoff e jitter, circuit breaker e fila de mensagens com erro (DLQ).
 - **Sem duplicidade:** idempotência na entrada e no efeito, mesmo com reenvio.
@@ -25,7 +30,7 @@ Automação que falha em silêncio custa mais do que automação que não existe
 - **Alertas úteis:** agrupados por causa, roteados por severidade e com escalonamento.
 - **Visibilidade:** logs estruturados, SLOs com error budget e métricas Prometheus.
 
-## Resultados
+## 📊 Resultados
 
 Cinco cenários de falha simulados, com 869 mensagens:
 
@@ -38,7 +43,7 @@ Cinco cenários de falha simulados, com 869 mensagens:
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
@@ -66,7 +71,7 @@ flowchart LR
 
 Camadas, arquivos e decisões de qualidade em [docs/arquitetura.md](docs/arquitetura.md).
 
-## Como rodar
+## 🚀 Como rodar
 
 ```bash
 git clone https://github.com/diegomichelsen/flow-observability.git
@@ -79,7 +84,7 @@ pytest                      # testes
 
 O painel fica em `docs/index.html` e funciona offline. Para subir a API, use `docker compose up`. Configuração e publicação em [docs/operacao.md](docs/operacao.md).
 
-## Documentação
+## 📚 Documentação
 
 | Documento | Conteúdo |
 |---|---|
@@ -88,7 +93,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API, use `do
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Decisões técnicas](docs/architecture.md) | detalhes e decisões de projeto |
 
-## Roadmap
+## 🗺️ Roadmap
 
 - [x] Retry com backoff, jitter e Retry-After
 - [x] Circuit breaker com meio-aberto e cooldown progressivo
@@ -103,7 +108,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API, use `do
 - [ ] Burn rate multi-janela para alertas de SLO
 - [ ] Integrar os demais projetos do portfólio como produtores de eventos
 
-## Licença e autor
+## 👤 Licença e autor
 
 Distribuído sob a licença [MIT](LICENSE). A carga e os conectores são simulados.
 
