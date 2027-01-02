@@ -93,6 +93,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API, use `do
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Decisões técnicas](docs/architecture.md) | detalhes e decisões de projeto |
 | [Contexto](docs/contexto.md) | o problema em detalhe e a visão geral (PT e EN) |
+| [Segurança](SECURITY.md) | como avisar uma falha e o que protege o projeto |
 | [Como contribuir](CONTRIBUTING.md) | ambiente, verificações e padrão de commits |
 | [Changelog](CHANGELOG.md) | histórico de mudanças |
 
