@@ -1,0 +1,5 @@
+# Ferramentas de desenvolvimento e CI (inclui as de execução)
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27  # TestClient do FastAPI
+ruff>=0.5

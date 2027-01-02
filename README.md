@@ -77,7 +77,7 @@ Camadas, arquivos e decisões de qualidade em [docs/arquitetura.md](docs/arquite
 git clone https://github.com/diegomichelsen/flow-observability.git
 cd flow-observability
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m src.sentinel      # os 5 cenários e o painel
 pytest                      # testes
 ```
@@ -92,6 +92,9 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API, use `do
 | [Regras e resultados](docs/regras.md) | regras de negócio, critérios e resultados completos |
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Decisões técnicas](docs/architecture.md) | detalhes e decisões de projeto |
+| [Contexto](docs/contexto.md) | o problema em detalhe e a visão geral (PT e EN) |
+| [Como contribuir](CONTRIBUTING.md) | ambiente, verificações e padrão de commits |
+| [Changelog](CHANGELOG.md) | histórico de mudanças |
 
 ## 🗺️ Roadmap
 
