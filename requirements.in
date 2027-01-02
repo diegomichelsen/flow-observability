@@ -1,4 +1,4 @@
 # Motor (src/sentinel.py) usa só a biblioteca padrão.
 # API
 fastapi>=0.110
-uvicorn[standard]>=0.29
+uvicorn[standard]>=0.58.0
