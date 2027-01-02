@@ -55,4 +55,4 @@ uv pip compile --universal --python-version 3.10 --upgrade requirements-dev.in -
 
 ## Segurança e dados
 
-Nunca envie chaves, o arquivo `.env` ou dados reais de clientes. Todos os dados do projeto são fictícios.
+Nunca envie chaves, o arquivo `.env` ou dados reais de clientes. Todos os dados do projeto são fictícios. Achou uma falha? Siga o [SECURITY.md](SECURITY.md).

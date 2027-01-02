@@ -21,10 +21,10 @@ jobs:
         python-version: ["3.10", "3.12"]
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Instalar Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -42,9 +42,25 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Imagem Docker sobe e responde em /health
         run: |
           docker compose up --build --wait --wait-timeout 120 api || { docker compose logs api; exit 1; }
           curl -fsS http://localhost:8004/health
+
+      - name: API sem root e com escrita em output/
+        run: |
+          uid="$(docker compose exec -T api stat -c %u /proc/1)"
+          echo "uid da API: $uid"
+          test "$uid" != "0"
+          docker compose exec -T -u "$uid" api sh -c 'touch output/.ok && rm output/.ok'
+
+  # Verificação única exigida pela regra da main (.github/rulesets/main.json).
+  aprovado:
+    if: always()
+    needs: [test, docker]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Todas as verificações passaram?
+        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "false"

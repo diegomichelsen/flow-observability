@@ -21,7 +21,8 @@ tests/
 docs/*
 !docs/resultado.json
 data/
-scripts/
+scripts/*
+!scripts/entrada_docker.py
 workflows/
 schema/
 *.html
